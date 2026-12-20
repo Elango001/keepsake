@@ -27,7 +27,7 @@ def _supabase_bucket(_bucket_kind: MediaVariant, settings: Settings) -> str:
 
 
 def _supabase_auth_headers(settings: Settings, content_type: str | None = None) -> dict[str, str]:
-    key = settings.effective_supabase_secret_key
+    key = settings.supabase_secret_key.strip()
     headers: dict[str, str] = {"apikey": key}
     # Legacy service_role JWTs use Bearer Authorization; new sb_secret_ keys are NOT JWTs and use apikey.
     if not key.startswith("sb_secret_"):
@@ -45,7 +45,7 @@ async def store_object(
     settings: Settings,
 ) -> None:
     if settings.storage_provider == "supabase":
-        if not settings.supabase_url or not settings.effective_supabase_secret_key:
+        if not settings.supabase_url or not settings.supabase_secret_key.strip():
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                 detail="Supabase storage enabled without credentials.",

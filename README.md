@@ -3,7 +3,7 @@
 Production-ready multi-service architecture configured for **Vercel Services** deployment with **Supabase** (Auth, Storage, PostgreSQL) and **Razorpay** payments.
 
 ## Architecture (`vercel.json`)
-- **`frontend/` (`frontend`, React + Vite + TypeScript):** Static SPA served on `/(.*)` with React Router fallback in `frontend/vercel.json`. Calls relative `/api/...` on the same origin.
+- **`frontend/` (`frontend`, React + Vite + TypeScript):** Static SPA served on `/(.*)` with React Router fallback configured in `vercel.json` (`services.frontend.rewrites`). Calls relative `/api/...` on the same origin.
 - **`backend/` (`backend`, FastAPI + SQLAlchemy Async):** Public API on `/api/(.*)` (`app.main:app`). Owns auth, book/page CRUD, server-side watermarking (Pillow), entitlements, Razorpay verification, signed media/PDF proxying, and analytics.
 - **`pdf_service/` (`pdf`, FastAPI + Playwright):** **Internal-only** stateless HTML-to-PDF renderer (`main:app`, `POST /render`). Bound to `backend` via Vercel's `PDF_SERVICE_URL` service binding.
 
@@ -14,7 +14,7 @@ Production-ready multi-service architecture configured for **Vercel Services** d
 - `DATABASE_URL` — Cloud PostgreSQL connection string (Supabase/Neon/RDS). `postgres://` and `postgresql://` are automatically converted to `postgresql+asyncpg://`, SSL is enabled for cloud hosts, and PgBouncer transaction pooler (`6543` / `pooler.supabase.com`) disables prepared statement caching automatically.
 - `AUTH_PROVIDER=supabase`
 - `STORAGE_PROVIDER=supabase`
-- `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `SUPABASE_JWKS_URL` *(legacy `SUPABASE_SERVICE_ROLE_KEY` / `SUPABASE_JWT_SECRET` also supported)*
+- `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_JWKS_URL`
 - `SUPABASE_ORIGINALS_BUCKET=book-originals` (single private bucket — one compressed JPEG per photo; watermarked previews and PDFs are generated on-the-fly without extra storage)
 - `MEDIA_SIGNING_SECRET` (strong random secret, min 32 chars)
 - `PAYMENTS_PROVIDER=razorpay`
@@ -27,7 +27,7 @@ Production-ready multi-service architecture configured for **Vercel Services** d
 
 ### `frontend` (Vercel Project Settings)
 - `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_PUBLISHABLE_KEY` *(legacy `VITE_SUPABASE_ANON_KEY` also supported)*
+- `VITE_SUPABASE_PUBLISHABLE_KEY`
 
 > Keep frontend `VITE_SUPABASE_*` and backend `AUTH_PROVIDER=supabase` in sync.
 

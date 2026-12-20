@@ -39,11 +39,15 @@ export function AuthPage() {
       }
       navigate(nextPath, { replace: true });
     } catch (err) {
-      if (err instanceof ApiError && err.status === 409 && mode === "register") {
+      const message = err instanceof Error ? err.message : "Authentication failed";
+      const alreadyExists =
+        mode === "register" &&
+        ((err instanceof ApiError && err.status === 409) || /already registered|already exists/i.test(message));
+      if (alreadyExists) {
         setError("An account with this email already exists.");
         setSuggestLogin(true);
       } else {
-        setError(err instanceof Error ? err.message : "Authentication failed");
+        setError(message);
       }
     } finally {
       setSubmitting(false);

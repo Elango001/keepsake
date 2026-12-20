@@ -3,9 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { ApiError, api, getStoredToken, setStoredToken, type User } from "./api";
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const supabasePublicKey = (
-  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY
-) as string | undefined;
+const supabasePublicKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
 const useSupabase = Boolean(supabaseUrl && supabasePublicKey);
 
 let supabaseClient: SupabaseClient | null = null;
