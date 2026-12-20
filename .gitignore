@@ -1,0 +1,17 @@
+# Python & FastAPI
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Node / Vite
+node_modules/
+dist/
+.vite/
+
+# Local dev state & secrets
+.env
+.env.local
+.local/
+storage_dev/
+.taste-skill/
